@@ -28,21 +28,26 @@ export function Header() {
     let startTimer: ReturnType<typeof setTimeout> | null = null;
     let stopTimer: ReturnType<typeof setTimeout> | null = null;
 
-    const trigger = () => {
-      setIsShutterFlashing(true);
-      stopTimer = setTimeout(() => {
-        setIsShutterFlashing(false);
-      }, SHUTTER_FLASH_MS);
-    };
+    startTimer = setTimeout(() => {
+      startTimer = null;
+      setIsShutterFlashing(false);
 
-    if (typeof requestAnimationFrame === "function") {
-      frameId = requestAnimationFrame(() => {
-        frameId = null;
-        trigger();
-      });
-    } else {
-      startTimer = setTimeout(trigger, 0);
-    }
+      const activate = () => {
+        setIsShutterFlashing(true);
+        stopTimer = setTimeout(() => {
+          setIsShutterFlashing(false);
+        }, SHUTTER_FLASH_MS);
+      };
+
+      if (typeof requestAnimationFrame === "function") {
+        frameId = requestAnimationFrame(() => {
+          frameId = null;
+          activate();
+        });
+      } else {
+        activate();
+      }
+    }, 0);
 
     return () => {
       if (frameId !== null && typeof cancelAnimationFrame === "function") {
