@@ -102,6 +102,7 @@ type StoreAction =
   | { type: "UPDATE_ADDRESS"; address: Address; toast?: ToastMessage }
   | { type: "SET_PAYMENT_METHOD"; method: PaymentMethod }
   | { type: "PLACE_ORDER"; order: OrderRecord }
+  | { type: "CLEAR_BAG_AND_COUPON" }
   | { type: "PUSH_TOAST"; toast: ToastMessage }
   | { type: "DISMISS_TOAST"; id: string };
 
@@ -483,6 +484,13 @@ export function storeReducer(state: StoreState, action: StoreAction): StoreState
         lastPaymentMethod: action.order.paymentMethod,
       };
 
+    case "CLEAR_BAG_AND_COUPON":
+      return {
+        ...state,
+        bag: [],
+        appliedCouponCode: null,
+      };
+
     case "PUSH_TOAST":
       return {
         ...state,
@@ -531,6 +539,7 @@ export interface StoreContextValue {
   setLastPaymentMethod: (method: PaymentMethod) => void;
   placeOrder: (input: PlaceOrderInput) => OrderRecord;
   recordOrder: (input: PlaceOrderInput) => OrderRecord;
+  clearBagAndCoupon: () => void;
   pushToast: (toast: Omit<ToastMessage, "id">) => string;
   dismissToast: (id: string) => void;
 }
@@ -953,6 +962,10 @@ export function StoreProvider({ children, initialState }: StoreProviderProps) {
     []
   );
 
+  const clearBagAndCoupon = useCallback(() => {
+    dispatch({ type: "CLEAR_BAG_AND_COUPON" });
+  }, []);
+
   const pushToast = useCallback(
     (toast: Omit<ToastMessage, "id">): string => {
       const id = nextId("kino-toast");
@@ -984,6 +997,7 @@ export function StoreProvider({ children, initialState }: StoreProviderProps) {
       setLastPaymentMethod,
       placeOrder,
       recordOrder: placeOrder,
+      clearBagAndCoupon,
       pushToast,
       dismissToast,
     }),
@@ -1003,6 +1017,7 @@ export function StoreProvider({ children, initialState }: StoreProviderProps) {
       updateAddress,
       setLastPaymentMethod,
       placeOrder,
+      clearBagAndCoupon,
       pushToast,
       dismissToast,
     ]

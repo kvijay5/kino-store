@@ -215,6 +215,44 @@
   transform: scale(1);
 }
 
+@keyframes kino-print-develop {
+  0% {
+    opacity: 0.14;
+    filter: brightness(0.18) contrast(0.75);
+  }
+  55% {
+    opacity: 0.72;
+    filter: brightness(0.72) contrast(0.95);
+  }
+  100% {
+    opacity: 1;
+    filter: brightness(1) contrast(1);
+  }
+}
+
+.kino-print-develop {
+  animation: kino-print-develop 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes kino-check-reveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.76);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.kino-check-reveal {
+  animation: kino-check-reveal 650ms cubic-bezier(0.22, 1, 0.36, 1) 450ms both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .kino-ticker-track {
     animation: none;
@@ -244,6 +282,14 @@
 
   .kino-viewfinder-corner {
     transition: none;
+    transform: none;
+  }
+
+  .kino-print-develop,
+  .kino-check-reveal {
+    animation: none;
+    opacity: 1;
+    filter: none;
     transform: none;
   }
 
