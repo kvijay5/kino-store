@@ -530,6 +530,7 @@ export interface StoreContextValue {
   updateAddress: (address: Address) => void;
   setLastPaymentMethod: (method: PaymentMethod) => void;
   placeOrder: (input: PlaceOrderInput) => OrderRecord;
+  recordOrder: (input: PlaceOrderInput) => OrderRecord;
   pushToast: (toast: Omit<ToastMessage, "id">) => string;
   dismissToast: (id: string) => void;
 }
@@ -927,9 +928,9 @@ export function StoreProvider({ children, initialState }: StoreProviderProps) {
         snapshotState.addresses[0];
 
       const now = new Date();
-      const orderNumber = `KINO-${String(now.getFullYear()).slice(-2)}${String(
-        now.getMonth() + 1
-      ).padStart(2, "0")}-${Math.floor(100000 + Math.random() * 900000)}`;
+      const orderNumber = `KINO-${now.getFullYear()}-${Math.floor(
+        1000 + Math.random() * 9000
+      )}`;
 
       const order: OrderRecord = {
         id: `ord-${now.getTime()}`,
@@ -982,6 +983,7 @@ export function StoreProvider({ children, initialState }: StoreProviderProps) {
       updateAddress,
       setLastPaymentMethod,
       placeOrder,
+      recordOrder: placeOrder,
       pushToast,
       dismissToast,
     }),
