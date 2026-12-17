@@ -15,7 +15,7 @@ export function AddressPicker() {
   return (
     <section
       aria-labelledby="delivery-address-heading"
-      className="border border-kino-border bg-kino-surface p-5 space-y-4"
+      className="kino-print-card p-5 space-y-4"
     >
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-kino-border pb-3">
         <div className="flex items-center gap-2">

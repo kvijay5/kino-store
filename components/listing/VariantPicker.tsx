@@ -50,13 +50,13 @@ export function VariantPicker({ product, onClose }: VariantPickerProps) {
     >
       {product && selectedVariant ? (
         <div className="space-y-5">
-          <div className="flex items-start gap-4 border border-kino-border bg-kino-bg p-3">
-            <div className="relative h-20 w-24 shrink-0 overflow-hidden border border-kino-border bg-[#14100D]">
+          <div className="flex items-start gap-4 border-[1.5px] border-[#141210] bg-[#FAF8F4] p-3">
+            <div className="relative h-20 w-24 shrink-0 overflow-hidden border border-[#141210] bg-[#EFE7DA]">
               {isImageBroken ? (
                 <div
                   role="img"
                   aria-label={product.imageAlt}
-                  className="h-full w-full flex items-center justify-center bg-[radial-gradient(circle_at_center,rgba(255,74,28,0.18)_0%,#14100D_75%)] font-mono text-[9px] uppercase tracking-[0.12em] text-kino-muted px-2 text-center"
+                  className="h-full w-full flex items-center justify-center bg-[#EFE7DA] font-mono text-[9px] uppercase tracking-[0.12em] text-[#574F45] px-2 text-center"
                 >
                   {activeSpec}
                 </div>
@@ -74,28 +74,28 @@ export function VariantPicker({ product, onClose }: VariantPickerProps) {
 
             <div className="min-w-0 flex-1 space-y-1.5">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="font-mono text-[10px] uppercase tracking-[0.12em] border border-kino-border px-2 py-0.5 text-kino-text">
+                <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] border border-[#141210] bg-[#F5EFE4] rounded-full px-2 py-0.5 text-[#141210]">
                   {activeSpec}
                 </span>
                 {discountPercent > 0 ? (
-                  <span className="kino-on-safelight px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] tabular-nums">
+                  <span className="bg-[#78C29F] text-[#141210] border border-[#141210] rounded-full px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.08em] tabular-nums">
                     -{discountPercent}%
                   </span>
                 ) : null}
               </div>
 
               <div className="flex items-baseline gap-2">
-                <span className="font-mono text-lg font-bold tabular-nums text-kino-text">
+                <span className="font-mono text-lg font-bold tabular-nums text-[#141210]">
                   {formatINR(activePrice)}
                 </span>
                 {activeMrp > activePrice ? (
-                  <span className="font-mono text-xs line-through tabular-nums text-kino-muted">
+                  <span className="font-mono text-xs line-through tabular-nums text-[#574F45]">
                     {formatINR(activeMrp)}
                   </span>
                 ) : null}
               </div>
 
-              <p className="text-xs text-kino-muted leading-snug">
+              <p className="text-xs text-[#574F45] leading-snug">
                 {product.description}
               </p>
             </div>
@@ -103,10 +103,10 @@ export function VariantPicker({ product, onClose }: VariantPickerProps) {
 
           <div className="space-y-2.5">
             <div className="flex items-center justify-between gap-2">
-              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-kino-muted">
+              <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#574F45]">
                 SELECT {product.variantLabel}
               </span>
-              <span className="font-mono text-[11px] text-kino-text">
+              <span className="font-mono text-[11px] font-semibold text-[#141210]">
                 {selectedVariant.label}
               </span>
             </div>
@@ -130,10 +130,10 @@ export function VariantPicker({ product, onClose }: VariantPickerProps) {
                       })
                     }
                     className={[
-                      "min-h-[44px] min-w-[44px] px-3 py-2 border font-mono text-xs uppercase tracking-[0.08em] text-left flex items-center justify-between gap-2 kino-transition cursor-pointer",
+                      "min-h-[44px] min-w-[44px] px-3 py-2 border-[1.5px] border-[#141210] font-mono text-xs uppercase tracking-[0.08em] text-left flex items-center justify-between gap-2 kino-transition cursor-pointer",
                       isSelected
-                        ? "kino-on-safelight border-transparent font-semibold"
-                        : "bg-kino-bg text-kino-text border-kino-border hover:border-kino-text",
+                        ? "bg-[#2255FF] text-white font-semibold"
+                        : "bg-[#FFFFFF] text-[#141210] hover:bg-[#F7A8D4]",
                     ].join(" ")}
                   >
                     <span>{variant.label}</span>
@@ -148,7 +148,7 @@ export function VariantPicker({ product, onClose }: VariantPickerProps) {
             </div>
           </div>
 
-          <div className="flex items-center gap-3 pt-2 border-t border-kino-border">
+          <div className="flex items-center gap-3 pt-2 border-t border-[#141210]/15">
             <Button variant="secondary" onClick={onClose}>
               Cancel
             </Button>

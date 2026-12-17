@@ -11,12 +11,10 @@ export function Skeleton({ count = 6 }: SkeletonProps) {
       className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"
     >
       {Array.from({ length: count }).map((_, index) => (
-        <div
-          key={index}
-          aria-hidden="true"
-          className="border border-kino-border bg-kino-surface flex flex-col"
-        >
-          <div className="aspect-[4/3] w-full kino-skeleton-shimmer border-b border-kino-border" />
+        <div key={index} aria-hidden="true" className="kino-print-card flex flex-col">
+          <div className="p-3 pb-0">
+            <div className="aspect-[4/3] w-full kino-skeleton-shimmer border border-[#141210]" />
+          </div>
           <div className="p-4 space-y-3">
             <div className="flex items-center justify-between gap-2">
               <div className="h-3 w-24 kino-skeleton-shimmer" />

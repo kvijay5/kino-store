@@ -22,7 +22,7 @@ export function ToastRegion() {
         <div
           key={toast.id}
           role="status"
-          className="pointer-events-auto kino-toast-enter kino-transition flex items-center justify-between gap-3 border border-kino-border bg-kino-surface text-kino-text px-4 py-3 shadow-lg"
+          className="pointer-events-auto kino-toast-enter kino-transition kino-print-card flex items-center justify-between gap-3 text-kino-text px-4 py-3"
         >
           <div className="min-w-0 flex-1">
             <p className="font-mono text-xs font-semibold uppercase tracking-[0.06em] text-kino-text">
@@ -43,7 +43,7 @@ export function ToastRegion() {
                   toast.action?.onClick();
                   dismissToast(toast.id);
                 }}
-                className="min-h-[44px] min-w-[44px] px-3 inline-flex items-center justify-center font-mono text-xs font-semibold uppercase tracking-[0.08em] bg-kino-active-bg text-kino-active-ink kino-transition hover:opacity-90"
+                className="min-h-[44px] min-w-[44px] px-3 inline-flex items-center justify-center font-mono text-xs font-semibold uppercase tracking-[0.08em] bg-[#2255FF] text-white border border-[#141210] kino-transition hover:opacity-90 cursor-pointer"
               >
                 {toast.action.label}
               </button>
@@ -53,7 +53,7 @@ export function ToastRegion() {
               type="button"
               onClick={() => dismissToast(toast.id)}
               aria-label={`Dismiss notification: ${toast.title}`}
-              className="min-h-[44px] min-w-[44px] -mr-2 inline-flex items-center justify-center text-kino-muted hover:text-kino-text kino-transition"
+              className="min-h-[44px] min-w-[44px] -mr-2 inline-flex items-center justify-center text-kino-muted hover:text-kino-text kino-transition cursor-pointer"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>

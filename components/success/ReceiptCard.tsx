@@ -12,7 +12,7 @@ export function ReceiptCard({ order, onContinueShopping }: ReceiptCardProps) {
     <div className="space-y-6">
       <section
         aria-label="Order receipt metadata"
-        className="border border-kino-border bg-kino-surface p-5 space-y-5"
+        className="kino-print-card p-5 space-y-5"
       >
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-kino-border pb-4">
           <div>
@@ -97,7 +97,7 @@ export function ReceiptCard({ order, onContinueShopping }: ReceiptCardProps) {
 
       <section
         aria-label="Order items summary"
-        className="border border-kino-border bg-kino-surface p-5 space-y-4"
+        className="kino-print-card p-5 space-y-4"
       >
         <div className="flex items-center justify-between gap-2 border-b border-kino-border pb-3">
           <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-kino-text">

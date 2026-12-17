@@ -12,11 +12,11 @@ export interface ButtonStyleOptions {
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    "kino-on-safelight border border-transparent font-semibold hover:opacity-90 disabled:opacity-45",
+    "bg-[#2255FF] text-white border-[length:var(--kino-border-width)] border-[#141210] font-semibold hover:bg-[#1A44D6] disabled:opacity-50",
   secondary:
-    "border border-kino-border bg-kino-surface text-kino-text font-medium hover:border-kino-text disabled:opacity-45",
+    "border-[length:var(--kino-border-width)] border-kino-border bg-kino-surface text-kino-text font-medium hover:bg-kino-bg disabled:opacity-50",
   ghost:
-    "border border-transparent bg-transparent text-kino-muted font-medium hover:text-kino-text hover:border-kino-border disabled:opacity-45",
+    "border border-transparent bg-transparent text-kino-muted font-medium hover:text-kino-text hover:border-kino-border disabled:opacity-50",
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {

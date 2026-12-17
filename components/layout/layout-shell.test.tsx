@@ -87,7 +87,7 @@ describe("KINO persistent layout shell", () => {
     render(<Ticker />);
 
     const matches = screen.getAllByText(
-      "FREE DELIVERY ON ORDERS ABOVE ₹999 · 35MM STOCK FRESH FROM COLD STORAGE"
+      "FREE DELIVERY ABOVE ₹999 · 35MM FILM & ANALOG CAMERAS · SHIPPED FROM JAIPUR"
     );
     const accessibleItems = matches.filter(
       (node) => node.getAttribute("aria-hidden") !== "true"

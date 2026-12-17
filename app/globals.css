@@ -2,43 +2,81 @@
 
 :root,
 [data-theme="darkroom"] {
-  --kino-bg: #0E0B09;
-  --kino-surface: #171310;
-  --kino-border: #2A231E;
-  --kino-text: #F3EDE3;
-  --kino-muted: #A39A8E;
-  --kino-accent: #FF4A1C;
-  --kino-accent-ink: #0E0B09;
-  --kino-active-bg: #FF4A1C;
-  --kino-active-ink: #0E0B09;
-  --kino-pay-bg: #FF4A1C;
-  --kino-pay-ink: #0E0B09;
+  --kino-bg: #F5EFE4;
+  --kino-surface: #FFFFFF;
+  --kino-border: #141210;
+  --kino-border-width: 1.5px;
+  --kino-text: #141210;
+  --kino-muted: #574F45;
+  --kino-accent: #2255FF;
+  --kino-accent-ink: #FFFFFF;
+  --kino-active-bg: #141210;
+  --kino-active-ink: #F5EFE4;
+  --kino-primary-bg: #2255FF;
+  --kino-primary-ink: #FFFFFF;
+  --kino-pink-bg: #F7A8D4;
+  --kino-pink-ink: #141210;
+  --kino-mint-bg: #78C29F;
+  --kino-mint-ink: #141210;
+  --kino-savings-bg: #78C29F;
+  --kino-savings-ink: #141210;
+  --kino-pay-bg: #2255FF;
+  --kino-pay-ink: #FFFFFF;
   --kino-best-offer-bg: #FFD60A;
-  --kino-best-offer-ink: #0E0B09;
+  --kino-best-offer-ink: #141210;
   --kino-focus-ring: #FFD60A;
-  --kino-shutter-flash-color: rgba(255, 74, 28, 0.72);
-  --kino-shutter-flash-fade: rgba(255, 74, 28, 0);
+  --kino-card-shadow: 3px 3px 0 #141210;
+  --kino-card-shadow-hover: 5px 5px 0 #141210;
+  --kino-shutter-flash-color: rgba(34, 85, 255, 0.58);
+  --kino-shutter-flash-fade: rgba(34, 85, 255, 0);
+  --kino-shimmer-base: #EFE7DA;
+  --kino-shimmer-mid: #E5DBC9;
   --kino-footer-height: 3.25rem;
 }
 
 [data-theme="paper"],
 :root:has([data-theme="paper"]) {
-  --kino-bg: #F3EDE3;
+  --kino-bg: #FAF8F4;
   --kino-surface: #FFFFFF;
-  --kino-border: #D8CFC2;
-  --kino-text: #0E0B09;
+  --kino-border: #DDD6CA;
+  --kino-border-width: 1px;
+  --kino-text: #141210;
   --kino-muted: #574F45;
-  --kino-accent: #0E0B09;
-  --kino-accent-ink: #F3EDE3;
-  --kino-active-bg: #0E0B09;
-  --kino-active-ink: #F3EDE3;
+  --kino-accent: #141210;
+  --kino-accent-ink: #FAF8F4;
+  --kino-active-bg: #141210;
+  --kino-active-ink: #FAF8F4;
+  --kino-primary-bg: #2255FF;
+  --kino-primary-ink: #FFFFFF;
+  --kino-pink-bg: #FAF8F4;
+  --kino-pink-ink: #141210;
+  --kino-mint-bg: #FAF8F4;
+  --kino-mint-ink: #141210;
+  --kino-savings-bg: #141210;
+  --kino-savings-ink: #FAF8F4;
+  --kino-pay-bg: #2255FF;
+  --kino-pay-ink: #FFFFFF;
+  --kino-best-offer-bg: #FFD60A;
+  --kino-best-offer-ink: #141210;
+  --kino-focus-ring: #FFD60A;
+  --kino-card-shadow: 0 2px 10px rgba(20, 18, 16, 0.05);
+  --kino-card-shadow-hover: 0 4px 14px rgba(20, 18, 16, 0.08);
+  --kino-shutter-flash-color: rgba(34, 85, 255, 0.45);
+  --kino-shutter-flash-fade: rgba(34, 85, 255, 0);
+  --kino-shimmer-base: #F0ECE4;
+  --kino-shimmer-mid: #E5DFD4;
+}
+
+/* Legacy palette reference tokens preserved for archival reference */
+[data-theme="safelight-legacy"] {
+  --kino-legacy-bg: #0E0B09;
+  --kino-legacy-surface: #171310;
+  --kino-legacy-border: #2A231E;
+  --kino-legacy-paper: #F3EDE3;
+  --kino-legacy-muted: #A39A8E;
+  --kino-legacy-paper-border: #D8CFC2;
   --kino-pay-bg: #FF4A1C;
   --kino-pay-ink: #0E0B09;
-  --kino-best-offer-bg: #FFD60A;
-  --kino-best-offer-ink: #0E0B09;
-  --kino-focus-ring: #FFD60A;
-  --kino-shutter-flash-color: rgba(14, 11, 9, 0.38);
-  --kino-shutter-flash-fade: rgba(14, 11, 9, 0);
 }
 
 @theme inline {
@@ -51,6 +89,14 @@
   --color-kino-accent-ink: var(--kino-accent-ink);
   --color-kino-active-bg: var(--kino-active-bg);
   --color-kino-active-ink: var(--kino-active-ink);
+  --color-kino-primary-bg: var(--kino-primary-bg);
+  --color-kino-primary-ink: var(--kino-primary-ink);
+  --color-kino-pink-bg: var(--kino-pink-bg);
+  --color-kino-pink-ink: var(--kino-pink-ink);
+  --color-kino-mint-bg: var(--kino-mint-bg);
+  --color-kino-mint-ink: var(--kino-mint-ink);
+  --color-kino-savings-bg: var(--kino-savings-bg);
+  --color-kino-savings-ink: var(--kino-savings-ink);
   --color-kino-pay-bg: var(--kino-pay-bg);
   --color-kino-pay-ink: var(--kino-pay-ink);
   --color-kino-best-offer-bg: var(--kino-best-offer-bg);
@@ -86,6 +132,19 @@
   }
 }
 
+[data-theme="darkroom"] {
+  background-color: #F5EFE4;
+  background-image:
+    linear-gradient(to right, rgba(20, 18, 16, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 18, 16, 0.055) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+[data-theme="paper"] {
+  background-color: #FAF8F4;
+  background-image: none;
+}
+
 .kino-display {
   font-family: var(--font-display);
   font-variation-settings: "wdth" 82;
@@ -105,6 +164,23 @@
   color: #0E0B09;
 }
 
+.kino-print-card {
+  border: var(--kino-border-width) solid var(--kino-border);
+  background-color: var(--kino-surface);
+  box-shadow: var(--kino-card-shadow);
+}
+
+.kino-print-card-hover {
+  transition-property: box-shadow, transform, border-color;
+  transition-duration: 180ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kino-print-card-hover:hover {
+  box-shadow: var(--kino-card-shadow-hover);
+  transform: translate(-1px, -1px);
+}
+
 .kino-pay-button {
   background-color: var(--kino-pay-bg);
   color: var(--kino-pay-ink);
@@ -116,7 +192,7 @@
 }
 
 .kino-transition {
-  transition-property: color, background-color, border-color, opacity, transform;
+  transition-property: color, background-color, border-color, opacity, transform, box-shadow;
   transition-duration: 180ms;
   transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -150,7 +226,7 @@
     transform: scale(1);
   }
   30% {
-    opacity: 0.45;
+    opacity: 0.6;
     box-shadow: 0 0 0 6px var(--kino-shutter-flash-color);
     transform: scale(0.96);
   }
@@ -190,12 +266,12 @@
 }
 
 .kino-skeleton-shimmer {
-  background-color: var(--kino-surface);
+  background-color: var(--kino-shimmer-base);
   background-image: linear-gradient(
     90deg,
-    var(--kino-surface) 0%,
-    #221c17 50%,
-    var(--kino-surface) 100%
+    var(--kino-shimmer-base) 0%,
+    var(--kino-shimmer-mid) 50%,
+    var(--kino-shimmer-base) 100%
   );
   background-size: 200% 100%;
   animation: kino-shimmer 1.6s ease-in-out infinite;
@@ -280,9 +356,15 @@
     background-image: none;
   }
 
-  .kino-viewfinder-corner {
+  .kino-viewfinder-corner,
+  .kino-print-card-hover {
     transition: none;
     transform: none;
+  }
+
+  .kino-print-card-hover:hover {
+    transform: none;
+    box-shadow: var(--kino-card-shadow);
   }
 
   .kino-print-develop,

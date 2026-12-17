@@ -71,7 +71,7 @@ export function OrderSummary({
       >
         <section
           aria-label="Items in slip"
-          className="border border-kino-border bg-kino-surface p-4 space-y-3"
+          className="kino-print-card p-4 space-y-3"
         >
           <div className="flex items-center justify-between gap-2 border-b border-kino-border pb-2.5">
             <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-kino-text">

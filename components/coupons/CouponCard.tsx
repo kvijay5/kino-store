@@ -52,15 +52,13 @@ export function CouponCard({
   return (
     <article
       className={[
-        "border bg-kino-surface p-5 space-y-4 kino-transition",
-        eligible
-          ? "border-kino-border hover:border-kino-muted"
-          : "border-kino-border/70 opacity-75",
+        "kino-print-card relative overflow-hidden p-5 space-y-4 kino-transition",
+        eligible ? "kino-print-card-hover" : "opacity-75",
       ].join(" ")}
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center border border-kino-border bg-kino-bg px-3 py-1 font-mono text-xs font-bold tracking-[0.14em] text-kino-text">
+          <span className="inline-flex items-center rounded-full border-[1.5px] border-[#141210] bg-[#F5EFE4] px-3 py-1 font-mono text-xs font-bold tracking-[0.14em] text-[#141210]">
             {coupon.code}
           </span>
 
@@ -68,7 +66,7 @@ export function CouponCard({
             type="button"
             onClick={handleCopy}
             aria-label={copied ? `Copied ${coupon.code}` : `Copy ${coupon.code}`}
-            className="min-h-[44px] min-w-[44px] px-3 inline-flex items-center gap-1.5 border border-kino-border bg-kino-bg font-mono text-[11px] uppercase tracking-[0.1em] text-kino-muted hover:text-kino-text hover:border-kino-text kino-transition cursor-pointer"
+            className="min-h-[44px] min-w-[44px] px-3 inline-flex items-center gap-1.5 border-[1.5px] border-[#141210] bg-[#FFFFFF] font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-[#141210] hover:bg-[#F7A8D4] kino-transition cursor-pointer"
           >
             {copied ? (
               <>
@@ -86,13 +84,13 @@ export function CouponCard({
 
         <div className="flex flex-wrap items-center gap-2">
           {isBestOffer ? (
-            <span className="kino-best-offer-tag px-2.5 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.1em]">
+            <span className="kino-best-offer-tag border border-[#141210] rounded-full px-2.5 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.1em]">
               BEST OFFER
             </span>
           ) : null}
 
           {isApplied ? (
-            <span className="kino-on-safelight px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.1em]">
+            <span className="bg-[#78C29F] text-[#141210] border border-[#141210] rounded-full px-2.5 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.1em]">
               Applied
             </span>
           ) : null}
@@ -100,36 +98,46 @@ export function CouponCard({
       </div>
 
       <div className="space-y-1.5">
-        <h3 className="font-display font-bold text-lg sm:text-xl leading-tight text-kino-text">
+        <h3 className="font-display font-bold text-lg sm:text-xl leading-tight text-[#141210]">
           {coupon.title}
         </h3>
-        <p className="text-xs text-kino-muted leading-relaxed">
+        <p className="text-xs text-[#574F45] leading-relaxed">
           {coupon.description}
         </p>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-kino-muted">
+      <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-[#574F45]">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
           <span>Min order {formatINR(coupon.minOrder)}</span>
           <span>{coupon.expiry}</span>
         </div>
 
         {eligible ? (
-          <span className="font-semibold text-kino-text tabular-nums">
+          <span className="font-bold text-[#141210] bg-[#78C29F]/40 px-2 py-0.5 border border-[#141210]/30 tabular-nums">
             Save {formatINR(savings)}
           </span>
         ) : unlockReason ? (
-          <span className="font-semibold text-kino-text">{unlockReason}</span>
+          <span className="font-semibold text-[#141210]">{unlockReason}</span>
         ) : null}
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-kino-border">
+      {/* Perforated ticket-stub dashed divider with side notches */}
+      <div className="relative pt-3 border-t-[1.5px] border-dashed border-[#141210] flex flex-wrap items-center justify-between gap-3">
+        <span
+          aria-hidden="true"
+          className="hidden sm:block absolute -left-7 -top-2.5 h-5 w-5 rounded-full border-[1.5px] border-[#141210] bg-[#F5EFE4]"
+        />
+        <span
+          aria-hidden="true"
+          className="hidden sm:block absolute -right-7 -top-2.5 h-5 w-5 rounded-full border-[1.5px] border-[#141210] bg-[#F5EFE4]"
+        />
+
         <button
           type="button"
           aria-expanded={termsOpen}
           aria-controls={termsPanelId}
           onClick={() => setTermsOpen((prev) => !prev)}
-          className="min-h-[44px] min-w-[44px] px-2 -ml-2 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-kino-muted hover:text-kino-text kino-transition cursor-pointer"
+          className="min-h-[44px] min-w-[44px] px-2 -ml-2 inline-flex items-center gap-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[#574F45] hover:text-[#141210] kino-transition cursor-pointer"
         >
           <span>Terms</span>
           <ChevronDown
@@ -143,7 +151,7 @@ export function CouponCard({
 
         {eligible ? (
           isApplied ? (
-            <span className="min-h-[44px] inline-flex items-center px-3 font-mono text-[11px] uppercase tracking-[0.12em] text-kino-muted">
+            <span className="min-h-[44px] inline-flex items-center px-3 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#574F45]">
               Active on bag
             </span>
           ) : (
@@ -171,7 +179,7 @@ export function CouponCard({
       {termsOpen ? (
         <div
           id={termsPanelId}
-          className="border-t border-kino-border pt-3 text-xs text-kino-muted"
+          className="border-t border-[#141210]/15 pt-3 text-xs text-[#574F45]"
         >
           <ul className="space-y-1.5 list-disc pl-4">
             {coupon.terms.map((term) => (

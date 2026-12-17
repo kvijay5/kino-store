@@ -8,49 +8,49 @@ export function DevelopingPrint({ orderNumber }: DevelopingPrintProps) {
   return (
     <figure
       aria-label={`Confirmed order print ${orderNumber}`}
-      className="border border-kino-border bg-kino-surface p-3.5 sm:p-4 shadow-sm max-w-sm"
+      className="border border-[#DDD6CA] bg-[#FFFFFF] p-4 pb-6 shadow-md max-w-sm"
     >
-      <div className="kino-print-develop relative aspect-[5/3] w-full overflow-hidden border border-kino-border bg-[#EFE7DA] flex flex-col justify-between p-4">
+      <div className="kino-print-develop relative aspect-[4/3] w-full overflow-hidden border border-[#DDD6CA] bg-[#F2ECE2] flex flex-col justify-between p-4">
         {/* Subtle tonal darkroom contact-print landscape composition */}
         <svg
           aria-hidden="true"
-          viewBox="0 0 320 180"
+          viewBox="0 0 320 220"
           preserveAspectRatio="none"
-          className="absolute inset-0 h-full w-full text-[#0E0B09]"
+          className="absolute inset-0 h-full w-full text-[#141210]"
         >
-          <rect width="320" height="180" fill="#EAE0D0" />
-          <circle cx="242" cy="54" r="26" fill="#D5C8B4" />
+          <rect width="320" height="220" fill="#EFE8DC" />
+          <circle cx="242" cy="64" r="28" fill="#DBD1C0" />
           <path
-            d="M0 124 L68 88 L138 118 L216 74 L320 112 L320 180 L0 180 Z"
-            fill="#C7B9A3"
+            d="M0 150 L68 106 L138 142 L216 90 L320 136 L320 220 L0 220 Z"
+            fill="#C9BDAA"
           />
           <path
-            d="M0 142 L95 112 L185 138 L268 106 L320 126 L320 180 L0 180 Z"
-            fill="#0E0B09"
+            d="M0 172 L95 136 L185 166 L268 128 L320 152 L320 220 L0 220 Z"
+            fill="#141210"
             fillOpacity="0.16"
           />
         </svg>
 
-        <div className="relative z-10 flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-kino-muted">
-          <span>CONTACT PRINT · 35MM</span>
+        <div className="relative z-10 flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-[#574F45]">
+          <span>POLAROID PRINT · 35MM</span>
           <span>EXPOSED</span>
         </div>
 
         <div className="relative z-10 flex items-center justify-center my-auto">
-          <div className="kino-check-reveal h-12 w-12 bg-kino-text text-kino-bg flex items-center justify-center border border-kino-border shadow-sm">
+          <div className="kino-check-reveal h-12 w-12 rounded-full bg-[#141210] text-[#FAF8F4] flex items-center justify-center border border-[#DDD6CA] shadow-sm">
             <Check className="h-6 w-6 stroke-[2.5]" aria-hidden="true" />
           </div>
         </div>
 
-        <div className="relative z-10 flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-kino-text">
+        <div className="relative z-10 flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-[#141210]">
           <span>{orderNumber}</span>
           <span>4°C DISPATCH QUEUED</span>
         </div>
       </div>
 
-      <figcaption className="pt-3 flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-kino-muted">
-        <span>DARKROOM RECEIPT PRINT</span>
-        <span className="kino-serif-accent lowercase text-sm text-kino-text">
+      <figcaption className="pt-4 flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-[#574F45]">
+        <span>ARCHIVAL PRINT RECEIPT</span>
+        <span className="kino-serif-accent lowercase text-base text-[#141210]">
           verified &amp; archived
         </span>
       </figcaption>

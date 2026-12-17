@@ -19,8 +19,8 @@ export function EmptyState({
   actionHref,
 }: EmptyStateProps) {
   return (
-    <div className="border border-kino-border bg-kino-surface px-6 py-12 text-center flex flex-col items-center justify-center gap-4">
-      <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-kino-muted border border-kino-border px-2.5 py-1">
+    <div className="kino-print-card px-6 py-12 text-center flex flex-col items-center justify-center gap-4">
+      <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-kino-pink-ink bg-kino-pink-bg border border-[#141210] rounded-full px-3 py-1">
         {frameCode}
       </span>
 

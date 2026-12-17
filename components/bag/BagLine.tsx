@@ -30,24 +30,24 @@ export function BagLine({ line, product, index }: BagLineProps) {
   const frameLabel = `No. ${String(index + 1).padStart(2, "0")} / 36`;
 
   return (
-    <li className="border border-kino-border bg-kino-surface p-4 space-y-4">
-      <div className="flex items-center justify-between gap-2 border-b border-kino-border pb-2.5">
-        <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-kino-text tabular-nums">
+    <li className="kino-print-card p-4 space-y-4">
+      <div className="flex items-center justify-between gap-2 border-b border-[#141210]/15 pb-2.5">
+        <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#141210] bg-[#F7A8D4] border border-[#141210] rounded-full px-2.5 py-0.5 tabular-nums">
           {frameLabel}
         </span>
-        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-kino-muted">
+        <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#574F45]">
           {activeSpec}
         </span>
       </div>
 
       <div className="flex flex-col sm:flex-row gap-4">
-        <div className="relative h-24 w-28 shrink-0 overflow-hidden border border-kino-border bg-[#14100D]">
+        <div className="relative h-24 w-28 shrink-0 overflow-hidden border-[1.5px] border-[#141210] bg-[#EFE7DA]">
           {imageFailed ? (
             <div
               role="img"
               aria-label={product.imageAlt}
               data-testid={`bag-fallback-image-${product.id}-${line.variantId}`}
-              className="h-full w-full flex items-center justify-center bg-[radial-gradient(circle_at_center,rgba(255,74,28,0.18)_0%,#14100D_75%)] px-2 text-center font-mono text-[9px] uppercase tracking-[0.12em] text-kino-muted"
+              className="h-full w-full flex items-center justify-center bg-[#EFE7DA] px-2 text-center font-mono text-[9px] uppercase tracking-[0.12em] text-[#574F45]"
             >
               {activeSpec}
             </div>
@@ -66,25 +66,25 @@ export function BagLine({ line, product, index }: BagLineProps) {
         <div className="min-w-0 flex-1 space-y-3">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="min-w-0 space-y-1">
-              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-kino-muted">
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#574F45]">
                 {product.brand}
               </p>
-              <h2 className="font-display font-bold text-lg sm:text-xl leading-tight text-kino-text">
+              <h2 className="font-display font-bold text-lg sm:text-xl leading-tight text-[#141210]">
                 {product.name}
               </h2>
             </div>
 
             <div className="text-left sm:text-right shrink-0">
-              <p className="font-mono text-base sm:text-lg font-bold tabular-nums text-kino-text">
+              <p className="font-mono text-base sm:text-lg font-bold tabular-nums text-[#141210]">
                 {formatINR(linePrice)}
               </p>
               <div className="flex sm:justify-end items-baseline gap-2">
                 {lineMrp > linePrice ? (
-                  <span className="font-mono text-xs line-through tabular-nums text-kino-muted">
+                  <span className="font-mono text-xs line-through tabular-nums text-[#574F45]">
                     {formatINR(lineMrp)}
                   </span>
                 ) : null}
-                <span className="font-mono text-[11px] tabular-nums text-kino-muted">
+                <span className="font-mono text-[11px] tabular-nums text-[#574F45]">
                   {formatINR(unitPrice)} each
                 </span>
               </div>
@@ -95,7 +95,7 @@ export function BagLine({ line, product, index }: BagLineProps) {
             <div className="space-y-1 min-w-[160px] flex-1 sm:flex-initial">
               <label
                 htmlFor={variantSelectId}
-                className="block font-mono text-[10px] uppercase tracking-[0.14em] text-kino-muted"
+                className="block font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#574F45]"
               >
                 {product.variantLabel}
               </label>
@@ -105,7 +105,7 @@ export function BagLine({ line, product, index }: BagLineProps) {
                 onChange={(event) =>
                   changeVariant(product.id, line.variantId, event.target.value)
                 }
-                className="w-full sm:w-44 min-h-[44px] bg-kino-bg border border-kino-border px-3 py-2 font-mono text-xs text-kino-text kino-transition focus:border-kino-text"
+                className="w-full sm:w-44 min-h-[44px] bg-[#FAF8F4] border-[1.5px] border-[#141210] px-3 py-2 font-mono text-xs text-[#141210] kino-transition"
               >
                 {product.variants.map((variant) => (
                   <option key={variant.id} value={variant.id}>
@@ -119,7 +119,7 @@ export function BagLine({ line, product, index }: BagLineProps) {
               <div
                 role="group"
                 aria-label={`Quantity for ${product.name} (${activeVariant.label})`}
-                className="inline-flex items-center border border-kino-border bg-kino-bg"
+                className="inline-flex items-center border-[1.5px] border-[#141210] bg-[#FAF8F4]"
               >
                 <button
                   type="button"
@@ -131,13 +131,13 @@ export function BagLine({ line, product, index }: BagLineProps) {
                     )
                   }
                   aria-label={`Decrease quantity of ${product.name} (${activeVariant.label})`}
-                  className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center font-mono text-base text-kino-text hover:bg-kino-surface kino-transition cursor-pointer"
+                  className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center font-mono text-base font-bold text-[#141210] hover:bg-[#F7A8D4] kino-transition cursor-pointer"
                 >
                   −
                 </button>
                 <span
                   data-testid={`line-qty-${product.id}-${line.variantId}`}
-                  className="min-w-[36px] px-1 text-center font-mono text-xs font-semibold tabular-nums text-kino-text"
+                  className="min-w-[36px] px-1 text-center font-mono text-xs font-bold tabular-nums text-[#141210]"
                 >
                   {line.quantity}
                 </span>
@@ -151,7 +151,7 @@ export function BagLine({ line, product, index }: BagLineProps) {
                     )
                   }
                   aria-label={`Increase quantity of ${product.name} (${activeVariant.label})`}
-                  className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center font-mono text-base text-kino-text hover:bg-kino-surface kino-transition cursor-pointer"
+                  className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center font-mono text-base font-bold text-[#141210] hover:bg-[#78C29F] kino-transition cursor-pointer"
                 >
                   +
                 </button>
@@ -161,7 +161,7 @@ export function BagLine({ line, product, index }: BagLineProps) {
                 type="button"
                 onClick={() => removeFromBag(product.id, line.variantId)}
                 aria-label={`Remove ${product.name} (${activeVariant.label})`}
-                className="min-h-[44px] min-w-[44px] px-3 inline-flex items-center justify-center gap-1.5 border border-kino-border bg-kino-bg font-mono text-[11px] uppercase tracking-[0.1em] text-kino-muted hover:text-kino-text hover:border-kino-text kino-transition cursor-pointer"
+                className="min-h-[44px] min-w-[44px] px-3 inline-flex items-center justify-center gap-1.5 border-[1.5px] border-[#141210] bg-[#FFFFFF] font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-[#141210] hover:bg-[#F5EFE4] kino-transition cursor-pointer"
               >
                 <Trash2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 <span className="hidden sm:inline">Remove</span>

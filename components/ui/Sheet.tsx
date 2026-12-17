@@ -111,10 +111,10 @@ export function Sheet({ open, onClose, title, subtitle, children }: SheetProps) 
       aria-modal="true"
       onClick={handleBackdropClick}
       onKeyDown={handleDialogKeyDown}
-      className="open:flex open:flex-col m-0 mt-auto sm:m-auto w-full sm:max-w-lg max-w-none max-h-[90dvh] bg-kino-surface text-kino-text border-t sm:border border-kino-border p-0 shadow-2xl backdrop:bg-[#0E0B09]/80 backdrop:backdrop-blur-xs"
+      className="open:flex open:flex-col m-0 mt-auto sm:m-auto w-full sm:max-w-lg max-w-none max-h-[90dvh] bg-kino-surface text-kino-text border-t-[1.5px] sm:border-[1.5px] border-[#141210] p-0 shadow-[5px_5px_0_#141210] backdrop:bg-[#141210]/45 backdrop:backdrop-blur-xs"
     >
       <div className="flex flex-col max-h-[90dvh] overflow-hidden">
-        <header className="flex items-start justify-between gap-4 border-b border-kino-border px-5 py-4">
+        <header className="flex items-start justify-between gap-4 border-b border-kino-border px-5 py-4 bg-kino-bg/60">
           <div className="min-w-0">
             {subtitle ? (
               <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-kino-muted">
@@ -133,7 +133,7 @@ export function Sheet({ open, onClose, title, subtitle, children }: SheetProps) 
             type="button"
             onClick={onClose}
             aria-label={`Close ${title}`}
-            className="min-h-[44px] min-w-[44px] -mr-2 -my-1 inline-flex items-center justify-center border border-transparent text-kino-muted hover:text-kino-text hover:border-kino-border kino-transition shrink-0"
+            className="min-h-[44px] min-w-[44px] -mr-2 -my-1 inline-flex items-center justify-center border border-transparent text-kino-muted hover:text-kino-text hover:border-kino-border kino-transition shrink-0 cursor-pointer"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>

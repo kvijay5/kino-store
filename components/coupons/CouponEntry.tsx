@@ -29,12 +29,12 @@ export function CouponEntry() {
   return (
     <section
       aria-label="Enter coupon code"
-      className="border border-kino-border bg-kino-surface p-5 space-y-3"
+      className="kino-print-card p-5 space-y-3"
     >
       <form onSubmit={handleSubmit} noValidate className="space-y-2">
         <label
           htmlFor={inputId}
-          className="block font-mono text-[11px] uppercase tracking-[0.14em] text-kino-muted"
+          className="block font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#574F45]"
         >
           HAVE A DARKROOM PROMO CODE?
         </label>
@@ -55,7 +55,7 @@ export function CouponEntry() {
             spellCheck={false}
             aria-invalid={error ? "true" : "false"}
             aria-describedby={error ? errorId : undefined}
-            className="flex-1 min-h-[44px] bg-kino-bg border border-kino-border px-3.5 py-2 font-mono text-xs uppercase tracking-[0.12em] text-kino-text placeholder:text-kino-muted/70 kino-transition focus:border-kino-text"
+            className="flex-1 min-h-[44px] bg-[#FAF8F4] border-[1.5px] border-[#141210] px-3.5 py-2 font-mono text-xs uppercase tracking-[0.12em] text-[#141210] placeholder:text-[#574F45]/75 kino-transition"
           />
 
           <Button type="submit" variant="primary">
@@ -67,7 +67,7 @@ export function CouponEntry() {
           <p
             id={errorId}
             role="alert"
-            className="pt-1 font-mono text-xs text-[#FF4A1C]"
+            className="pt-1 font-mono text-xs font-medium text-[#B91C1C]"
           >
             {error}
           </p>

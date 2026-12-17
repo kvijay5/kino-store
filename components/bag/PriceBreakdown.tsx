@@ -13,9 +13,9 @@ export function PriceBreakdown({
   return (
     <section
       aria-label="Price summary"
-      className="border border-kino-border bg-kino-surface p-5 space-y-4"
+      className="kino-print-card p-5 space-y-4"
     >
-      <div className="flex items-center justify-between gap-2 border-b border-kino-border pb-3">
+      <div className="flex items-center justify-between gap-2 border-b border-kino-border/30 pb-3">
         <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-kino-text">
           EXPOSURE SUMMARY
         </h2>
@@ -70,7 +70,7 @@ export function PriceBreakdown({
           </dd>
         </div>
 
-        <div className="flex items-center justify-between gap-3 border-t border-kino-border pt-3 text-sm font-semibold">
+        <div className="flex items-center justify-between gap-3 border-t border-kino-border/30 pt-3 text-sm font-semibold">
           <dt className="text-kino-text uppercase tracking-[0.1em]">
             Amount Payable
           </dt>
@@ -86,7 +86,7 @@ export function PriceBreakdown({
       {totals.totalSavings > 0 ? (
         <div
           data-testid="total-savings-banner"
-          className="bg-kino-active-bg text-kino-active-ink px-3.5 py-2.5 font-mono text-xs font-semibold uppercase tracking-[0.08em] text-center tabular-nums"
+          className="bg-kino-savings-bg text-kino-savings-ink border border-kino-border px-3.5 py-2.5 font-mono text-xs font-bold uppercase tracking-[0.08em] text-center tabular-nums"
         >
           You&apos;re saving {formatINR(totals.totalSavings)}
         </div>
