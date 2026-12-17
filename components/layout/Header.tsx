@@ -2,10 +2,60 @@
 
 import { ShoppingBag } from "lucide-react";
 import Link from "next/link";
-import { useKinoShell } from "@/components/layout/KinoShellProvider";
+import { useEffect, useRef, useState } from "react";
+import { useStore } from "@/context/StoreContext";
+
+const SHUTTER_FLASH_MS = 420;
 
 export function Header() {
-  const { bagCount, isShutterFlashing } = useKinoShell();
+  const {
+    totals: { itemCount: bagCount },
+    state: { shutterFlashTick },
+  } = useStore();
+
+  const [isShutterFlashing, setIsShutterFlashing] = useState(false);
+  const prevTickRef = useRef(shutterFlashTick);
+
+  useEffect(() => {
+    if (shutterFlashTick === 0 || shutterFlashTick === prevTickRef.current) {
+      prevTickRef.current = shutterFlashTick;
+      return;
+    }
+
+    prevTickRef.current = shutterFlashTick;
+
+    let frameId: number | null = null;
+    let startTimer: ReturnType<typeof setTimeout> | null = null;
+    let stopTimer: ReturnType<typeof setTimeout> | null = null;
+
+    const trigger = () => {
+      setIsShutterFlashing(true);
+      stopTimer = setTimeout(() => {
+        setIsShutterFlashing(false);
+      }, SHUTTER_FLASH_MS);
+    };
+
+    if (typeof requestAnimationFrame === "function") {
+      frameId = requestAnimationFrame(() => {
+        frameId = null;
+        trigger();
+      });
+    } else {
+      startTimer = setTimeout(trigger, 0);
+    }
+
+    return () => {
+      if (frameId !== null && typeof cancelAnimationFrame === "function") {
+        cancelAnimationFrame(frameId);
+      }
+      if (startTimer !== null) {
+        clearTimeout(startTimer);
+      }
+      if (stopTimer !== null) {
+        clearTimeout(stopTimer);
+      }
+    };
+  }, [shutterFlashTick]);
 
   return (
     <header className="sticky top-0 z-30 border-b border-kino-border bg-kino-bg/95 backdrop-blur-sm kino-transition">

@@ -3,14 +3,10 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { FlowRail } from "@/components/layout/FlowRail";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
-import {
-  KinoShellProvider,
-  useKinoShell,
-  useShutterFlash,
-} from "@/components/layout/KinoShellProvider";
 import { ThemeWrapper } from "@/components/layout/ThemeWrapper";
 import { Ticker } from "@/components/layout/Ticker";
 import { ToastRegion } from "@/components/layout/ToastRegion";
+import { StoreProvider, useStore } from "@/context/StoreContext";
 
 let mockPathname = "/";
 
@@ -19,22 +15,21 @@ vi.mock("next/navigation", () => ({
 }));
 
 function ShellActionHarness() {
-  const { setBagCount, pushToast } = useKinoShell();
-  const { triggerShutterFlash } = useShutterFlash();
+  const { addToBag, pushToast } = useStore();
 
   return (
     <div>
-      <button type="button" onClick={() => setBagCount(3)}>
-        Set Bag 3
-      </button>
-      <button type="button" onClick={triggerShutterFlash}>
-        Flash Shutter
+      <button
+        type="button"
+        onClick={() => addToBag("halide-amber-400", "halide-amber-iso400", 2)}
+      >
+        Add Film Roll
       </button>
       <button
         type="button"
         onClick={() =>
           pushToast({
-            title: "Added Portra 400",
+            title: "Added Amber 400",
             description: "1 roll moved into your darkroom bag",
           })
         }
@@ -48,6 +43,7 @@ function ShellActionHarness() {
 describe("KINO persistent layout shell", () => {
   beforeEach(() => {
     mockPathname = "/";
+    window.localStorage.clear();
     document.documentElement.removeAttribute("data-theme");
   });
 
@@ -104,14 +100,25 @@ describe("KINO persistent layout shell", () => {
     expect(cloneItems.length).toBeGreaterThan(0);
   });
 
-  it("renders Header with KINO wordmark, 44px tap targets, live bag count, and shutter-flash hook", () => {
+  it("renders Header connected to StoreContext bag count and shutterFlashTick", () => {
     vi.useFakeTimers();
 
     render(
-      <KinoShellProvider initialBagCount={1}>
+      <StoreProvider
+        initialState={{
+          hydrated: true,
+          bag: [
+            {
+              productId: "halide-amber-400",
+              variantId: "halide-amber-iso400",
+              quantity: 1,
+            },
+          ],
+        }}
+      >
         <Header />
         <ShellActionHarness />
-      </KinoShellProvider>
+      </StoreProvider>
     );
 
     const homeLink = screen.getByRole("link", { name: /kino home/i });
@@ -122,10 +129,9 @@ describe("KINO persistent layout shell", () => {
     expect(bagLink.className).toContain("min-w-[44px]");
     expect(screen.getByTestId("bag-count-badge")).toHaveTextContent("1");
 
-    fireEvent.click(screen.getByRole("button", { name: "Set Bag 3" }));
+    fireEvent.click(screen.getByRole("button", { name: "Add Film Roll" }));
     expect(screen.getByTestId("bag-count-badge")).toHaveTextContent("3");
 
-    fireEvent.click(screen.getByRole("button", { name: "Flash Shutter" }));
     act(() => {
       vi.advanceTimersByTime(20);
     });
@@ -164,12 +170,12 @@ describe("KINO persistent layout shell", () => {
     expect(screen.getByText("KINO · 35MM")).toBeInTheDocument();
   });
 
-  it("renders aria-live polite ToastRegion positioned safely above the footer and supports dismissal", () => {
+  it("renders aria-live polite ToastRegion connected to StoreContext and supports dismissal", () => {
     render(
-      <KinoShellProvider>
+      <StoreProvider initialState={{ hydrated: true }}>
         <ToastRegion />
         <ShellActionHarness />
-      </KinoShellProvider>
+      </StoreProvider>
     );
 
     const region = screen.getByTestId("toast-region");
@@ -177,11 +183,11 @@ describe("KINO persistent layout shell", () => {
     expect(region.className).toContain("bottom-[calc(var(--kino-footer-height)+0.75rem)]");
 
     fireEvent.click(screen.getByRole("button", { name: "Push Toast" }));
-    expect(screen.getByText("Added Portra 400")).toBeInTheDocument();
+    expect(screen.getByText("Added Amber 400")).toBeInTheDocument();
 
     fireEvent.click(
-      screen.getByRole("button", { name: /dismiss notification: added portra 400/i })
+      screen.getByRole("button", { name: /dismiss notification: added amber 400/i })
     );
-    expect(screen.queryByText("Added Portra 400")).not.toBeInTheDocument();
+    expect(screen.queryByText("Added Amber 400")).not.toBeInTheDocument();
   });
 });

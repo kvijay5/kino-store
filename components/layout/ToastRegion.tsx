@@ -1,10 +1,13 @@
 "use client";
 
 import { X } from "lucide-react";
-import { useKinoShell } from "@/components/layout/KinoShellProvider";
+import { useStore } from "@/context/StoreContext";
 
 export function ToastRegion() {
-  const { toasts, dismissToast } = useKinoShell();
+  const {
+    state: { toasts },
+    dismissToast,
+  } = useStore();
 
   return (
     <div
@@ -19,7 +22,7 @@ export function ToastRegion() {
         <div
           key={toast.id}
           role="status"
-          className="pointer-events-auto kino-toast-enter kino-transition flex items-start justify-between gap-3 border border-kino-border bg-kino-surface text-kino-text px-4 py-3 shadow-lg"
+          className="pointer-events-auto kino-toast-enter kino-transition flex items-center justify-between gap-3 border border-kino-border bg-kino-surface text-kino-text px-4 py-3 shadow-lg"
         >
           <div className="min-w-0 flex-1">
             <p className="font-mono text-xs font-semibold uppercase tracking-[0.06em] text-kino-text">
@@ -32,14 +35,29 @@ export function ToastRegion() {
             ) : null}
           </div>
 
-          <button
-            type="button"
-            onClick={() => dismissToast(toast.id)}
-            aria-label={`Dismiss notification: ${toast.title}`}
-            className="min-h-[44px] min-w-[44px] -mr-2 -my-2 inline-flex items-center justify-center text-kino-muted hover:text-kino-text kino-transition shrink-0"
-          >
-            <X className="h-4 w-4" aria-hidden="true" />
-          </button>
+          <div className="flex items-center gap-1 shrink-0">
+            {toast.action ? (
+              <button
+                type="button"
+                onClick={() => {
+                  toast.action?.onClick();
+                  dismissToast(toast.id);
+                }}
+                className="min-h-[44px] min-w-[44px] px-3 inline-flex items-center justify-center font-mono text-xs font-semibold uppercase tracking-[0.08em] bg-kino-active-bg text-kino-active-ink kino-transition hover:opacity-90"
+              >
+                {toast.action.label}
+              </button>
+            ) : null}
+
+            <button
+              type="button"
+              onClick={() => dismissToast(toast.id)}
+              aria-label={`Dismiss notification: ${toast.title}`}
+              className="min-h-[44px] min-w-[44px] -mr-2 inline-flex items-center justify-center text-kino-muted hover:text-kino-text kino-transition"
+            >
+              <X className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </div>
         </div>
       ))}
     </div>

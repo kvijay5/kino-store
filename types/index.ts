@@ -76,15 +76,16 @@ export interface UpiApp {
 export type PaymentMethod = "upi" | "card" | "netbanking" | "cod";
 
 export interface Totals {
+  totalMrp: number;
   subtotal: number;
-  mrpTotal: number;
-  productSavings: number;
+  productDiscount: number;
+  deliveryFee: number;
   couponDiscount: number;
-  shipping: number;
-  codFee: number;
-  payable: number;
+  amountPayable: number;
+  totalSavings: number;
+  amountForFreeDelivery: number;
+  isCodAllowed: boolean;
   itemCount: number;
-  freeShippingGap: number;
 }
 
 export interface OrderLineSnapshot {
@@ -114,9 +115,15 @@ export interface OrderRecord {
   status: "confirmed";
 }
 
+export interface ToastAction {
+  label: string;
+  onClick: () => void;
+}
+
 export interface ToastMessage {
   id: string;
   title: string;
   description?: string;
   tone?: "default" | "success" | "warning" | "error";
+  action?: ToastAction;
 }

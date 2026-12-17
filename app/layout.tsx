@@ -4,10 +4,10 @@ import type { ReactNode } from "react";
 import { FlowRail } from "@/components/layout/FlowRail";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
-import { KinoShellProvider } from "@/components/layout/KinoShellProvider";
 import { ThemeWrapper } from "@/components/layout/ThemeWrapper";
 import { Ticker } from "@/components/layout/Ticker";
 import { ToastRegion } from "@/components/layout/ToastRegion";
+import { StoreProvider } from "@/context/StoreContext";
 import "./globals.css";
 
 const archivo = Archivo({
@@ -47,7 +47,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       className={`${archivo.variable} ${jetbrainsMono.variable} ${instrumentSerif.variable} antialiased`}
     >
       <body>
-        <KinoShellProvider>
+        <StoreProvider>
           <ThemeWrapper>
             <Ticker />
             <Header />
@@ -63,7 +63,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <ToastRegion />
             <Footer />
           </ThemeWrapper>
-        </KinoShellProvider>
+        </StoreProvider>
       </body>
     </html>
   );
