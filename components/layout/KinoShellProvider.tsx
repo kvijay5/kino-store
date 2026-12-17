@@ -11,11 +11,9 @@ import {
   type ReactNode,
 } from "react";
 
-export interface ToastMessage {
-  id: string;
-  title: string;
-  description?: string;
-}
+import type { ToastMessage } from "@/types";
+
+export type { ToastMessage };
 
 export interface KinoShellContextValue {
   bagCount: number;
